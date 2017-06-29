@@ -41,5 +41,5 @@ ksession.dispose();
 ```DecisionTableConfiguration dtconf = KnowledgeBuilderFactory.newDecisionTableConfiguration();  
 dtconf.setInputType(DecisionTableInputType.XLS);  
 dtconf.setWorksheetName("Tables_2");  
-kbuilder.add(ResourceFactory.newUrlResource("file://IntegrationExampleTest.xls"), ResourceType.DTABLE, dtconf );
+kbuilder.add(ResourceFactory.newUrlResource("file://IntegrationExampleTest.xls"), ResourceType.DTABLE, dtconf);
 ```
