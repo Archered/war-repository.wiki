@@ -41,6 +41,7 @@ Enum
 Module  
 `ng g module my-module`  
 
+## other command
 ```
 ng build  
 ng test  
