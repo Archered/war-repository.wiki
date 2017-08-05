@@ -12,8 +12,10 @@ Add nodejs root path to path environment.
 `npm install -g @angular/cli@latest`
 
 ## uninstall @angular/cli
-`npm uninstall -g @angular/cli`
-`npm cache clean`
+```
+npm uninstall -g @angular/cli  
+npm cache clean  
+```
 make sure delete ng/ng.cmd in \AppData\Roaming\npm\ after uninstall
 
 # @angular/cli
@@ -23,7 +25,7 @@ cd PROJECT_NAME
 ng serve [--host 0.0.0.0 --port 4201 --live-reload-port 49153]  
 ```
 
-_ng g means ng generate_
+**ng g** means ng generate
 Component  
 `ng g component my-new-component`  
 Directive  
