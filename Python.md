@@ -28,5 +28,5 @@ Python has the lion's share in the field of web development. Many employers look
 The reason of becoming it more dominant in the field of Scientific and Numeric is the rapidly growing number of specialized modules like **<font color="red">NumPy, SciPy, Pandas, matplotlib, and IPython</font>**. All of these are available for free and provide a fair alternative to paid products like Matlab.
 
 ## Learn Python Document
-https://wiki.python.org/moin/BeginnersGuide/Programmers
-https://www.programiz.com/python-programming
+* https://wiki.python.org/moin/BeginnersGuide/Programmers
+* https://www.programiz.com/python-programming
