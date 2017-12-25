@@ -29,3 +29,4 @@ The reason of becoming it more dominant in the field of Scientific and Numeric i
 
 ## Learn Python Document
 https://wiki.python.org/moin/BeginnersGuide/Programmers
+https://www.programiz.com/python-programming
