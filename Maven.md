@@ -54,6 +54,7 @@
 |`provided`|    Y     |      Y    |     -       | servlet-api |
 |`runtime`|      -      |     Y     |      Y     |    JDBC      |
 |` system` |     Y      |     Y    |      -      |Local File    |
+
 **使用system的时候，必须通过systemPath显式地指定依赖文件的路径。**
 ```xml
 <dependency>
@@ -73,6 +74,7 @@
 |`test`        | test         | -           | -             | test       |
 |`provided`| provided | -           | provided | provided |
 |`runtime`  | runtime  | -           | -             | runtime  |
+
 **当第二依赖的范围是compile的时候，传递性依赖的范围与第一依赖的范围一致；当第二依赖的范围是test的时候，依赖不会得以传递；当第二依赖范围是provided的时候，只传递第一依赖也为provided的依赖，且传递性依赖的范围同样为provided；当第二依赖的范围是runtime的时候，传递性依赖的范围与第一依赖一致，但compile除外，此时传递性的依赖范围为runtime。**
 
 ### Dependency Mediation
