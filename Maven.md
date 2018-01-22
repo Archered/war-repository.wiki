@@ -132,6 +132,40 @@
 
 ### Remote Repository
 
+Configure remote repositories information in `settings.xml`
+```xml
+<settings>
+...
+    <profiles>
+        <profile>
+        <id>nexus</id>
+        <repositories>
+            <repository>
+                <id>nexus</id>
+                <name>Nexus</name>
+                <url>http://localhost:8081/nexus/content/groups/public/</url>
+                <releases><enabled>true</enabled></releases>
+                <snapshots><enabled>true</enabled></snapshots>
+            </repository>
+        </repositories>
+        <pluginRepositories>
+            <pluginRepository>
+                <id>nexus</id>
+                <name>Nexus</name>
+                <url>http://localhost:8081/nexus/content/groups/public/</url>
+                <releases><enabled>true</enabled></releases>
+                <snapshots><enalbed>true</enabled></snapshots>
+            </pluginRepository>
+        </pluginRepositories>
+        </profile>
+    </profiles>
+    <activeProfiles>
+        <activeProfile></activeProfile>
+    </activeProfiles>
+...
+</settings>
+```
+Configure remote repositories information in `pom.xml`
 ```xml
 <repositories>
     <repository>
@@ -276,6 +310,9 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 - `-amd` - Also make dependents. Build projects and the projects which are dependent on the list projects. For example, `mvn clean install -amd`
 - `-pl` - Project list [arg]. Build `arg` modules. For example, `mvn clean install -pl project1,project2`
 - `-rf` -Resume from [arg]. Configure the first order of the `Reactor Build Order`. For example, `mvn clean install -rf project1`
+- `skipTests` - Skip `maven-surefire-plugin`. For example, `mvn package-DskpiTests`
+- `maven.test.skip` - Skip compiling test code and run test code. For example, `mvn package-Dmaven.test.skip = true`
+- `test` - Figure out which test cases will be test. For example, `mvn test-Dtest = CalculatorTest`, `mvn test-Dtest = Cal*Test`, `mvn test-Dtest = Cal*Test, App*Test`
 
 # Maven Packaging
 
