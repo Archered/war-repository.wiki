@@ -122,19 +122,19 @@
 
 ### Maven Properties
 
-- **Internal Properties**
-`${basedir}` - Project base dir (the directory of project pom.xml)
-`${version}` - Project version
-- **POM Properties**
-`${project.groupId}` - The groupId of the project
-`${project.artifactId}` - The artifactId of the project
-`${project.version}` - The version of the project, equals to `${version}`
-`${project.build.sourceDirectory}` - The source directory of the project, *src/main/java/* as default
-`${project.build.testSourceDirectory}` - The test source directory of the project, *test/main/java/* as default
-`${project.build.directory}` - The output directory of the project build, *target/* as default
-`${project.outputDirectory}` - The output directory of the source compilation, *target/classes/* as default
-`${project.testOutputDirectory}` - The output directory of the test source compilation, *target/test-classes/* as default
-`${project.build.finalName}` - The output file name of the project build, `${project.artifactId}-${project.version}` as default
+- **Internal Properties**  
+`${basedir}` - Project base dir (the directory of project pom.xml)  
+`${version}` - Project version  
+- **POM Properties**  
+`${project.groupId}` - The groupId of the project  
+`${project.artifactId}` - The artifactId of the project  
+`${project.version}` - The version of the project, equals to `${version}`  
+`${project.build.sourceDirectory}` - The source directory of the project, *src/main/java/* as default  
+`${project.build.testSourceDirectory}` - The test source directory of the project, *test/main/java/* as default  
+`${project.build.directory}` - The output directory of the project build, *target/* as default  
+`${project.outputDirectory}` - The output directory of the source compilation, *target/classes/* as default  
+`${project.testOutputDirectory}` - The output directory of the test source compilation, *target/test-classes/* as default  
+`${project.build.finalName}` - The output file name of the project build, `${project.artifactId}-${project.version}` as default  
 - **Custom Properties**
 ```xml
 <project>
@@ -149,6 +149,75 @@ Use `${my.prop}` instead of `hello-world`
 - **Settings Properties** - The usage of `Settings Properties` is the same as `POM Properties`
 - **Java Properties** - All Java properties can be used as maven properties. For example, `${user.home}` points to user directory. Run `mvn help:system` to view all Java properties
 - **Environment Properties** - All environment properties can be used as maven properties with the start of `env.`. For example, `${env.JAVA_HOME}` points to *JAVA_HOME * environment property*. Run `mvn help:system` to view all environment properties
+
+### Maven Profile
+
+Activate profile:  
+- *command line* - `mvn clean install -Pdev-x,dev-y`, activate `dev-x` and `dev-y`
+- *settings*  
+```xml
+<settings>
+...
+    <activateProfiles>
+        <activateProfile>dev-x</activateProfile>
+        <activateProfile>dev-y</activateProfile>
+    </activateProfiles>
+...
+</settings>
+```
+- *property* - Only the property exists and has the correct value, the profile can be activated.
+```xml
+<profiles>
+    <profile>
+        <activation>
+            <property>
+                <name>testName</name>
+                <value>x</value>
+            </property>
+        </activation>
+    </profile>
+</profiles>
+```
+**User can statement a property by using `-D`. For example, `mvn clean install -DtestName=x`**
+- *OS environment*
+```xml
+<profiles>
+    <profile>
+        <activation>
+            <os>
+                <name>Windows XP</name>
+                <family>Windows</family>
+                <arch>x64</arch>
+                <version>5.1.2600</version>
+            <os>
+        <activation>
+    <profile>
+</profiles>
+```
+- *file exist*
+```xml
+<profiles>
+    <profile>
+        <activation>
+            <file>
+                <missing>x.properties</name>
+                <exists>y.properties</family>
+            <file>
+        <activation>
+    <profile>
+</profiles>
+```
+- *default*
+```xml
+<profiles>
+    <profile>
+        <activation>
+            <activateByDefault>true</activateByDefault>
+        <activation>
+    <profile>
+</profiles>
+```
+**If exists one profile is activated by other way, all default activated profiles will be stopped.**
 
 # Maven Repository
 
