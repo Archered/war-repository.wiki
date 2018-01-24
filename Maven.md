@@ -120,6 +120,36 @@
 - post-site
 - site-deploy
 
+### Maven Properties
+
+- **Internal Properties**
+`${basedir}` - Project base dir (the directory of project pom.xml)
+`${version}` - Project version
+- **POM Properties**
+`${project.groupId}` - The groupId of the project
+`${project.artifactId}` - The artifactId of the project
+`${project.version}` - The version of the project, equals to `${version}`
+`${project.build.sourceDirectory}` - The source directory of the project, *src/main/java/* as default
+`${project.build.testSourceDirectory}` - The test source directory of the project, *test/main/java/* as default
+`${project.build.directory}` - The output directory of the project build, *target/* as default
+`${project.outputDirectory}` - The output directory of the source compilation, *target/classes/* as default
+`${project.testOutputDirectory}` - The output directory of the test source compilation, *target/test-classes/* as default
+`${project.build.finalName}` - The output file name of the project build, `${project.artifactId}-${project.version}` as default
+- **Custom Properties**
+```xml
+<project>
+...
+    <properties>
+        <my.prop>hello-world</my.prop>
+    </properties>
+...
+</project>
+```
+Use `${my.prop}` instead of `hello-world`
+- **Settings Properties** - The usage of `Settings Properties` is the same as `POM Properties`
+- **Java Properties** - All Java properties can be used as maven properties. For example, `${user.home}` points to user directory. Run `mvn help:system` to view all Java properties
+- **Environment Properties** - All environment properties can be used as maven properties with the start of `env.`. For example, `${env.JAVA_HOME}` points to *JAVA_HOME * environment property*. Run `mvn help:system` to view all environment properties
+
 # Maven Repository
 
 ### Local Repository
@@ -311,6 +341,7 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 
 - `-U` - Forcely update repository. For example, `mvn clean install-U`
 - `-D` - Define a system property. For example, `mvn clean install-Dmaven.test.skip=true`
+- `-P` - Activate a profile. For example, `mvn clean install -Pdev`. Activate the profile with id `dev`
 - `-am` - Also make. Build projects and the dependent projects. For example, `mvn clean install -am`
 - `-amd` - Also make dependents. Build projects and the projects which are dependent on the list projects. For example, `mvn clean install -amd`
 - `-pl` - Project list [arg]. Build `arg` modules. For example, `mvn clean install -pl project1,project2`
