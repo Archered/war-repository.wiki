@@ -212,7 +212,7 @@ Activate profile:
 <profiles>
     <profile>
         <activation>
-            <activateByDefault>true</activateByDefault>
+            <activeByDefault>true</activeByDefault>
         <activation>
     <profile>
 </profiles>
