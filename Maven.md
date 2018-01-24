@@ -503,7 +503,6 @@ mvn package assembly:single
 ```maven
 <build>  
     <plugins>  
-  
         <plugin>  
             <groupId>org.apache.maven.plugins</groupId>  
             <artifactId>maven-shade-plugin</artifactId>  
@@ -530,7 +529,6 @@ mvn package assembly:single
                 </execution>  
             </executions>  
         </plugin>  
-  
     </plugins>  
 </build>
 ```
