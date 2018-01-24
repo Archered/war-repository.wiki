@@ -138,25 +138,25 @@ Configure remote repositories information in `settings.xml`
 ...
     <profiles>
         <profile>
-        <id>nexus</id>
-        <repositories>
-            <repository>
-                <id>nexus</id>
-                <name>Nexus</name>
-                <url>http://localhost:8081/nexus/content/groups/public/</url>
-                <releases><enabled>true</enabled></releases>
-                <snapshots><enabled>true</enabled></snapshots>
-            </repository>
-        </repositories>
-        <pluginRepositories>
-            <pluginRepository>
-                <id>nexus</id>
-                <name>Nexus</name>
-                <url>http://localhost:8081/nexus/content/groups/public/</url>
-                <releases><enabled>true</enabled></releases>
-                <snapshots><enalbed>true</enabled></snapshots>
-            </pluginRepository>
-        </pluginRepositories>
+            <id>nexus</id>
+            <repositories>
+                <repository>
+                    <id>nexus</id>
+                    <name>Nexus</name>
+                    <url>http://localhost:8081/nexus/content/groups/public/</url>
+                    <releases><enabled>true</enabled></releases>
+                    <snapshots><enabled>true</enabled></snapshots>
+                </repository>
+            </repositories>
+            <pluginRepositories>
+                <pluginRepository>
+                    <id>nexus</id>
+                    <name>Nexus</name>
+                    <url>http://localhost:8081/nexus/content/groups/public/</url>
+                    <releases><enabled>true</enabled></releases>
+                    <snapshots><enalbed>true</enabled></snapshots>
+                </pluginRepository>
+            </pluginRepositories>
         </profile>
     </profiles>
     <activeProfiles>
@@ -297,6 +297,11 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 - `mvn dependency:list` - View all resolved dependencies
 - `mvn dependency:tree` - View all resolved dependencies as dependency tree
 - `mvn dependency:analyze` - Analyze the dependencies to see which dependencies were `used undeclared dependencies` or `unused declared dependencies`
+- `mvn corbertura:cobertura` - Generate test coverage reports
+- `mvn release:prepare` - Prepare release version
+- `mvn release:rollback` - Rollback release version
+- `mvn release:perform` - Perform version release
+- `mvn release:branch` - Release branch version
 
 ### Special Command
 
@@ -305,14 +310,53 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 ### Command Params
 
 - `-U` - Forcely update repository. For example, `mvn clean install-U`
-- `-D` - Define a system property. For example, `mvn clean install-Dmaven.test.skip = true`
+- `-D` - Define a system property. For example, `mvn clean install-Dmaven.test.skip=true`
 - `-am` - Also make. Build projects and the dependent projects. For example, `mvn clean install -am`
 - `-amd` - Also make dependents. Build projects and the projects which are dependent on the list projects. For example, `mvn clean install -amd`
 - `-pl` - Project list [arg]. Build `arg` modules. For example, `mvn clean install -pl project1,project2`
 - `-rf` -Resume from [arg]. Configure the first order of the `Reactor Build Order`. For example, `mvn clean install -rf project1`
 - `skipTests` - Skip `maven-surefire-plugin`. For example, `mvn package-DskpiTests`
-- `maven.test.skip` - Skip compiling test code and run test code. For example, `mvn package-Dmaven.test.skip = true`
-- `test` - Figure out which test cases will be test. For example, `mvn test-Dtest = CalculatorTest`, `mvn test-Dtest = Cal*Test`, `mvn test-Dtest = Cal*Test, App*Test`
+- `maven.test.skip` - Skip compiling test code and run test code. For example, `mvn package-Dmaven.test.skip=true`
+- `test` - Figure out which test cases will be test. For example, `mvn test-Dtest=CalculatorTest`, `mvn test-Dtest=Cal*Test`, `mvn test-Dtest=Cal*Test, App*Test`
+- `autoVersionSubmodules` - Submodules use parent module's version automatically. For example, `mvn release:prepare -DautoVersionSubmodules=true`
+- `performRelease` - Activate *<release-profile>*  in super POM. For example, `mvn clean install -DperformRelease=true`
+- `branchName` - Branch version name
+- `updateBranchVersions` - Update branch version or not
+- `updateWorkingCopyVersions` - Update trunk version or not. For example of above three, `mvn release:branch -DbranchName=1.1.1 -DupdateBranchVersion=true -DupdateWorkingCopyVersion=false`
+
+# Version Management
+
+### Maven Release Plugin
+
+- `release:prepare` - Prepare release version
+- `release:rollback` - Rollback relase:prepare operation
+- `release:perform` - Perform version release operation
+
+Config **SCM(Software Configuration Management)**
+```xml
+<project>
+...
+    <scm>
+        <connection>scm:svn:http://192.168.1.101/app/trunk</connection>
+        <developerConnection>scm:svn:http://192.168.1.101/app/trunk</developerConnection>
+        <url>http://192.168.1.101/account/trunk</url>
+    </scm>
+...
+</project>
+```
+
+Config project tags and branches information
+```xml
+<plugin>
+    <groupId>com.apache.maven.plugins</groupId>
+    <artifactId>maven-release-plugin</artifactId>
+    <version>2.0</version>
+    <configuration>
+        <tagBase>https://192.168.1.101/app/tags</tagBase>
+        <branchBase>https://192.168.1.101/app/branches</branchBase>
+    </configuration>
+</plugin>
+```
 
 # Maven Packaging
 
@@ -320,7 +364,6 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 ```maven
 <build>  
     <plugins>  
-  
         <plugin>  
             <groupId>org.apache.maven.plugins</groupId>  
             <artifactId>maven-jar-plugin</artifactId>  
@@ -352,7 +395,6 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
                 </execution>  
             </executions>  
         </plugin>  
-  
     </plugins>  
 </build>
 ```
@@ -371,7 +413,6 @@ Main-Class: com.xxg.Main
 ```maven
 <build>  
     <plugins>  
-  
         <plugin>  
             <groupId>org.apache.maven.plugins</groupId>  
             <artifactId>maven-assembly-plugin</artifactId>  
@@ -387,7 +428,6 @@ Main-Class: com.xxg.Main
                 </descriptorRefs>  
             </configuration>  
         </plugin>  
-  
     </plugins>  
 </build> 
 ```
@@ -400,7 +440,6 @@ mvn package assembly:single
 ```maven
 <build>  
     <plugins>  
-  
         <plugin>  
             <groupId>org.apache.maven.plugins</groupId>  
             <artifactId>maven-assembly-plugin</artifactId>  
@@ -425,7 +464,6 @@ mvn package assembly:single
                 </execution>  
             </executions>  
         </plugin>  
-  
     </plugins>  
 </build>  
 ```
@@ -436,7 +474,6 @@ mvn package assembly:single
 ```maven
 <build>  
     <plugins>  
-  
         <plugin>  
             <groupId>org.apache.maven.plugins</groupId>  
             <artifactId>maven-shade-plugin</artifactId>  
@@ -457,7 +494,6 @@ mvn package assembly:single
                 </execution>  
             </executions>  
         </plugin>  
-  
     </plugins>  
 </build> 
 ```
