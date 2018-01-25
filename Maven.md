@@ -458,7 +458,7 @@ Config project tags and branches information
 </plugin>
 ```
 
-# Maven Packaging
+# Maven Tips
 
 ### 1. 使用maven-jar-plugin和maven-dependency-plugin插件打包
 ```maven
@@ -632,3 +632,48 @@ mvn package assembly:single
     </plugins>  
 </build>
 ```
+
+### Maven Filtering
+
+Apache document https://maven.apache.org/plugins/maven-resources-plugin/examples/filter.html
+Use `resources` and `filters` and `profiles` to config different kinds of configurations.
+```xml
+<build>
+    	<resources>
+    		<resource>
+    			<directory>src/main/resources</directory>
+    			<filtering>true</filtering>
+    		</resource>
+    	</resources>
+    </build>
+    <profiles>
+    	<profile>
+    		<id>dev</id>
+    		<activation>
+    			<activeByDefault>true</activeByDefault>
+    		</activation>
+    		<build>
+    			<filters>
+    				<filter>src/main/resources/dev.properties</filter>
+    			</filters>
+    		</build>
+    	</profile>
+    	<profile>
+    		<id>test</id>
+    		<build>
+    			<filters>
+    				<filter>src/main/resources/test.properties</filter>
+    			</filters>
+    		</build>
+    	</profile>
+    	<profile>
+    		<id>prod</id>
+    		<build>
+    			<filters>
+    				<filter>src/main/resources/prod.properties</filter>
+    			</filters>
+    		</build>
+    	</profile>
+    </profiles>
+```
+**Upon calling `mvn clean install -Pdev` for developer mode.**
