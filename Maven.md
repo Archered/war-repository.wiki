@@ -401,6 +401,7 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 - `mvn release:rollback` - Rollback release version
 - `mvn release:perform` - Perform version release
 - `mvn release:branch` - Release branch version
+- `mvn site:stage` - Generate project site
 
 ### Special Command
 
@@ -423,6 +424,7 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 - `branchName` - Branch version name
 - `updateBranchVersions` - Update branch version or not
 - `updateWorkingCopyVersions` - Update trunk version or not. For example of above three, `mvn release:branch -DbranchName=1.1.1 -DupdateBranchVersion=true -DupdateWorkingCopyVersion=false`
+- `stagingDirectory` - Generate site with staging directory. For example, `mvn site:stage -DstagingDirectory=D:\temp`
 
 # Version Management
 
