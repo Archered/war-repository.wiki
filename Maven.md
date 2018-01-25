@@ -458,7 +458,7 @@ Config project tags and branches information
 </plugin>
 ```
 
-# Maven Tips
+# Maven Cases
 
 ### 1. 使用maven-jar-plugin和maven-dependency-plugin插件打包
 ```maven
@@ -633,7 +633,7 @@ mvn package assembly:single
 </build>
 ```
 
-### Maven Filtering
+### Maven Resources Filtering
 
 Apache document https://maven.apache.org/plugins/maven-resources-plugin/examples/filter.html
 Use `resources` and `filters` and `profiles` to config different kinds of configurations.
@@ -677,3 +677,47 @@ Use `resources` and `filters` and `profiles` to config different kinds of config
     </profiles>
 ```
 **Upon calling `mvn clean install -Pdev` for developer mode.**
+
+### Web Resources Filtering
+
+Two styles of the web application:
+```xml
+<profiles>
+    <profile>
+        <id>client-a</id>
+        <properties>
+            <client.log>a.jpg</client.log>
+            <client.theme>red</client.theme>
+        <properties>
+    </profile>
+    <profile>
+        <id>client-b</id>
+        <properties>
+            <client.log>b.jpg</client.log>
+            <client.theme>blue</client.theme> 
+        <properties>
+    </profile>
+</profiles>
+```
+Filtering web resources:
+```xml
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-war-plugin</artifactId>
+    <version>2.1-beta-1</version>
+    <configuration>
+        <webResources>
+            <resource>
+                <filtering>true</filtering>
+                <directory>src/main/webapp</directory>
+                <includes>
+                    <include>**/*.css</include>
+                    <include>**/*.js</include>
+                </includes>
+            </resource
+        </webResources>
+    </configuration>
+</plugin>
+```
+Using `<includes>` tag to figure out which files are needed to be filtering.
+Upon calling `mvn clean install -Pclient-a` to build the project with `client-a` style.
