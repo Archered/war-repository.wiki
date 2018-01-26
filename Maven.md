@@ -259,7 +259,7 @@ Configure remote repositories information in `settings.xml`
         </profile>
     </profiles>
     <activeProfiles>
-        <activeProfile></activeProfile>
+        <activeProfile>nexus</activeProfile>
     </activeProfiles>
 ...
 </settings>
@@ -295,8 +295,8 @@ The property `updatePolicy` was used to configure the update frequency from remo
 - `always` - Maven update repository immediately when the project is built
 - `interval: X` - Maven update every X minutes (X can be any positive integer)
 
-The property `checksumPolicy` was used to configre the policy of validations and files. If validation was failed when downloading the artifactories or building project:
-- `warn` - Maven will output warining information
+The property `checksumPolicy` was used to configure the policy of validations and files. If validation was failed when downloading the artifactories or building project:
+- `warn` - Maven will output warning information
 - `fail` - Maven will stop building
 - `ignore` - Maven will ignore the failure
 
@@ -314,7 +314,7 @@ The property `checksumPolicy` was used to configre the policy of validations and
 ...
 </settings>
 ```
-**The `id` is the key word for the relationships of certification and repository configurations.**
+**The `id` is the key word for the relationship of certification and repository configuration.**
 
 ### Central Repository
 
@@ -386,13 +386,13 @@ The value of `mirrorOf` matches the value of repository `id` which will be repla
 ### Basic Commands
 
 - `mvn -h` - View mvn command help
+- `mvn help:system` - Print all java system properties and environemnt variables
 - `mvn archetype:generate` - Generate maven project archetype
 - `mvn clean compile` - Clean directory `target/` and compile project
 - `mvn clean test` - Clean directory `target/` and output test code report
 - `mvn clean package` - Clean directory `target/` and package project
 - `mvn clean install` - Clean directory `target/` and package project, then install the package to local repository
 - `mvn clean deploy` - Deploy project artifactory to the correct remote repository
-- `mvn help:system` - Print all java system properties and environemnt variables
 - `mvn dependency:list` - View all resolved dependencies
 - `mvn dependency:tree` - View all resolved dependencies as dependency tree
 - `mvn dependency:analyze` - Analyze the dependencies to see which dependencies were `used undeclared dependencies` or `unused declared dependencies`
@@ -641,42 +641,43 @@ Apache document https://maven.apache.org/plugins/maven-resources-plugin/examples
 Use `resources` and `filters` and `profiles` to config different kinds of configurations.
 ```xml
 <build>
-    	<resources>
-    		<resource>
-    			<directory>src/main/resources</directory>
-    			<filtering>true</filtering>
-    		</resource>
-    	</resources>
-    </build>
+   <resources>
+    	<resource>
+    	    <directory>src/main/resources</directory>
+    	    <filtering>true</filtering>
+    	</resource>
+    </resources>
+</build>
     <profiles>
     	<profile>
-    		<id>dev</id>
-    		<activation>
-    			<activeByDefault>true</activeByDefault>
-    		</activation>
-    		<build>
-    			<filters>
-    				<filter>src/main/resources/dev.properties</filter>
-    			</filters>
-    		</build>
+            <id>dev</id>
+    	    <activation>
+                <activeByDefault>true</activeByDefault>
+    	    </activation>
+    	    <build>
+    		<filters>
+    	            <filter>src/main/resources/dev.properties</filter>
+    		</filters>
+    	    </build>
     	</profile>
     	<profile>
-    		<id>test</id>
-    		<build>
-    			<filters>
-    				<filter>src/main/resources/test.properties</filter>
-    			</filters>
-    		</build>
+    	    <id>test</id>
+    	    <build>
+    		<filters>
+    		    <filter>src/main/resources/test.properties</filter>
+    		</filters>
+            </build>
     	</profile>
     	<profile>
-    		<id>prod</id>
-    		<build>
-    			<filters>
-    				<filter>src/main/resources/prod.properties</filter>
-    			</filters>
-    		</build>
+    	    <id>prod</id>
+    	    <build>
+    	        <filters>
+    		    <filter>src/main/resources/prod.properties</filter>
+    	        </filters>
+    	    </build>
     	</profile>
     </profiles>
+
 ```
 **Upon calling `mvn clean install -Pdev` for developer mode.**
 
